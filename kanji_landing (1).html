@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KANJI 漢字 — مكيفات إنفرتر | عمّان</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #060f22;
+  --navy2: #0b1e3d;
+  --blue: #185FA5;
+  --blue-light: #378ADD;
+  --ice: #85B7EB;
+  --ice-pale: #B5D4F4;
+  --red: #E24B4A;
+  --gold: #FAC775;
+  --white: #ffffff;
+  --text-muted: #5a7fa8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--navy);
+  font-family: 'Cairo', sans-serif;
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 100;
+  background: rgba(6,15,34,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(56,122,221,0.15);
+  padding: 0 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; }
+.nav-logo-en { font-family: 'Oswald', sans-serif; font-size: 22px; letter-spacing: 3px; color: var(--white); }
+.nav-logo-ar { font-size: 20px; color: var(--red); font-weight: 700; }
+.nav-logo-inf { font-size: 22px; color: var(--blue-light); }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { color: var(--ice-pale); font-size: 14px; text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--white); }
+.nav-cta { background: var(--blue); color: var(--white); border: none; border-radius: 8px; padding: 9px 20px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Cairo', sans-serif; transition: background 0.2s; }
+.nav-cta:hover { background: var(--blue-light); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 100px 5% 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, #0d2a5a 0%, var(--navy) 70%);
+}
+.hero-grid {
+  position: absolute; inset: 0; z-index: 0; opacity: 0.06;
+  background-image: linear-gradient(var(--blue-light) 1px, transparent 1px), linear-gradient(90deg, var(--blue-light) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-glow {
+  position: absolute; top: 20%; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 300px;
+  background: radial-gradient(ellipse, rgba(56,138,221,0.18) 0%, transparent 70%);
+  z-index: 0;
+}
+.hero-content { position: relative; z-index: 1; max-width: 800px; }
+.hero-badge {
+  display: inline-block;
+  background: rgba(56,138,221,0.15);
+  border: 1px solid rgba(56,138,221,0.3);
+  color: var(--ice);
+  font-size: 12px; letter-spacing: 2px;
+  padding: 6px 18px; border-radius: 20px;
+  margin-bottom: 24px;
+  animation: fadeDown 0.8s ease both;
+}
+.hero-title {
+  font-size: clamp(48px, 8vw, 88px);
+  font-weight: 900; line-height: 1.05;
+  margin-bottom: 8px;
+  animation: fadeDown 0.8s 0.1s ease both;
+}
+.hero-title-en {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(52px, 9vw, 96px);
+  letter-spacing: 4px; color: var(--white);
+  display: block;
+}
+.hero-title-ar {
+  font-size: clamp(28px, 4vw, 48px);
+  color: var(--ice-pale); font-weight: 600;
+  display: block; margin-top: 6px;
+}
+.hero-title span { color: var(--blue-light); }
+.hero-sub {
+  font-size: 18px; color: var(--ice-pale); margin: 20px 0 36px;
+  font-weight: 400; line-height: 1.7;
+  animation: fadeDown 0.8s 0.2s ease both;
+}
+.hero-btns {
+  display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+  animation: fadeDown 0.8s 0.3s ease both;
+}
+.btn-primary {
+  background: var(--blue); color: var(--white);
+  border: none; border-radius: 10px;
+  padding: 14px 32px; font-size: 16px; font-weight: 700;
+  cursor: pointer; font-family: 'Cairo', sans-serif;
+  transition: transform 0.15s, background 0.2s;
+}
+.btn-primary:hover { background: var(--blue-light); transform: translateY(-2px); }
+.btn-outline {
+  background: transparent; color: var(--ice-pale);
+  border: 1px solid rgba(133,183,235,0.4); border-radius: 10px;
+  padding: 14px 32px; font-size: 16px; font-weight: 700;
+  cursor: pointer; font-family: 'Cairo', sans-serif;
+  transition: border-color 0.2s, color 0.2s, transform 0.15s;
+}
+.btn-outline:hover { border-color: var(--ice); color: var(--white); transform: translateY(-2px); }
+.hero-ac-visual {
+  margin-top: 52px;
+  animation: fadeUp 1s 0.4s ease both;
+  position: relative;
+}
+.hero-ac-visual img {
+  width: 70%; max-width: 480px;
+  filter: drop-shadow(0 20px 60px rgba(56,138,221,0.35));
+}
+.hero-wind {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 100%; pointer-events: none;
+}
+.hero-stats {
+  display: flex; justify-content: center; gap: 48px;
+  margin-top: 48px; flex-wrap: wrap;
+  animation: fadeUp 1s 0.5s ease both;
+  border-top: 1px solid rgba(56,138,221,0.15);
+  padding-top: 36px;
+}
+.stat { text-align: center; }
+.stat-num { font-size: 36px; font-weight: 900; color: var(--white); line-height: 1; }
+.stat-num span { color: var(--blue-light); }
+.stat-ar { font-size: 13px; color: var(--ice-pale); margin-top: 4px; }
+
+/* SECTION SHARED */
+section { padding: 80px 5%; }
+.section-label {
+  font-size: 11px; letter-spacing: 3px; color: var(--blue-light);
+  text-transform: uppercase; margin-bottom: 10px; direction: ltr;
+}
+.section-title { font-size: clamp(28px, 4vw, 42px); font-weight: 900; margin-bottom: 12px; }
+.section-sub { font-size: 16px; color: var(--ice-pale); max-width: 540px; line-height: 1.7; }
+
+/* FEATURES */
+.features { background: var(--navy2); }
+.features-inner { max-width: 1100px; margin: 0 auto; }
+.features-header { text-align: center; margin-bottom: 52px; }
+.features-header .section-sub { margin: 0 auto; }
+.feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.feat-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(56,138,221,0.12);
+  border-radius: 16px; padding: 28px 24px;
+  transition: border-color 0.25s, transform 0.25s;
+}
+.feat-card:hover { border-color: rgba(56,138,221,0.4); transform: translateY(-4px); }
+.feat-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: rgba(24,95,165,0.2);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 18px;
+}
+.feat-icon svg { width: 26px; height: 26px; stroke: var(--blue-light); fill: none; stroke-width: 2; stroke-linecap: round; }
+.feat-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.feat-title-en { font-size: 12px; color: var(--text-muted); direction: ltr; margin-bottom: 10px; }
+.feat-desc { font-size: 14px; color: var(--ice-pale); line-height: 1.7; }
+
+/* PRODUCTS */
+.products { background: var(--navy); }
+.products-inner { max-width: 1100px; margin: 0 auto; }
+.products-header { margin-bottom: 48px; }
+.prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.prod-card {
+  background: var(--navy2);
+  border: 1px solid rgba(56,138,221,0.15);
+  border-radius: 20px; overflow: hidden;
+  transition: transform 0.25s, border-color 0.25s;
+}
+.prod-card:hover { transform: translateY(-6px); border-color: rgba(56,138,221,0.4); }
+.prod-card.featured { border: 2px solid var(--blue-light); }
+.prod-top {
+  background: #061530; padding: 28px 20px 20px;
+  text-align: center; position: relative;
+}
+.prod-badge {
+  position: absolute; top: 14px; right: 14px;
+  font-size: 11px; font-weight: 700; padding: 4px 12px;
+  border-radius: 20px;
+}
+.badge-red { background: var(--red); color: #fff; }
+.badge-blue { background: var(--blue); color: #fff; }
+.badge-teal { background: #1D9E75; color: #fff; }
+.prod-btu { font-family: 'Oswald', sans-serif; font-size: 52px; color: var(--white); line-height: 1; direction: ltr; }
+.prod-btu-unit { font-size: 14px; color: var(--ice); direction: ltr; }
+.prod-ton { font-size: 20px; color: var(--gold); font-weight: 700; margin-top: 8px; }
+.prod-model { font-size: 11px; color: var(--text-muted); margin-top: 6px; direction: ltr; letter-spacing: 0.5px; }
+.prod-body { padding: 20px; }
+.prod-feat { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+.prod-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue-light); flex-shrink: 0; margin-top: 7px; }
+.prod-dot.gold { background: var(--gold); }
+.prod-dot.red { background: var(--red); }
+.prod-feat-ar { font-size: 14px; color: var(--ice-pale); }
+.prod-feat-en { font-size: 11px; color: var(--text-muted); direction: ltr; }
+.prod-specs {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 8px; margin-top: 16px; padding-top: 16px;
+  border-top: 1px solid rgba(56,138,221,0.12);
+}
+.prod-spec { text-align: center; }
+.prod-spec-val { font-size: 14px; font-weight: 700; color: var(--white); direction: ltr; }
+.prod-spec-lbl { font-size: 11px; color: var(--text-muted); }
+.prod-warranty {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(56,138,221,0.12);
+  border-radius: 10px; margin: 16px 20px 20px; padding: 12px;
+  text-align: center;
+}
+.prod-warranty-num { font-family: 'Oswald', sans-serif; font-size: 32px; color: var(--gold); }
+.prod-warranty-ar { font-size: 13px; color: var(--ice-pale); }
+.prod-warranty-en { font-size: 10px; color: var(--text-muted); direction: ltr; }
+
+/* WHY */
+.why { background: var(--navy2); }
+.why-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.why-visual { text-align: center; }
+.why-visual img { width: 85%; filter: drop-shadow(0 20px 50px rgba(56,138,221,0.3)); }
+.why-list { display: flex; flex-direction: column; gap: 24px; margin-top: 36px; }
+.why-item { display: flex; gap: 16px; align-items: flex-start; }
+.why-num {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: rgba(24,95,165,0.25); border: 1px solid rgba(56,138,221,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Oswald', sans-serif; font-size: 18px; color: var(--blue-light);
+  flex-shrink: 0;
+}
+.why-item-ar { font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 3px; }
+.why-item-desc { font-size: 13px; color: var(--ice-pale); line-height: 1.6; }
+
+/* SPECS TABLE */
+.specs-section { background: var(--navy); }
+.specs-inner { max-width: 900px; margin: 0 auto; }
+.specs-table { width: 100%; border-collapse: collapse; margin-top: 36px; }
+.specs-table th {
+  background: var(--blue); color: #fff; font-size: 14px; font-weight: 700;
+  padding: 14px 20px; text-align: center;
+}
+.specs-table th:first-child { border-radius: 10px 0 0 0; text-align: right; }
+.specs-table th:last-child { border-radius: 0 10px 0 0; }
+.specs-table td {
+  padding: 12px 20px; font-size: 14px;
+  border-bottom: 1px solid rgba(56,138,221,0.08);
+  text-align: center; color: var(--ice-pale);
+}
+.specs-table td:first-child { text-align: right; color: var(--white); font-weight: 600; }
+.specs-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+.specs-table tr:hover td { background: rgba(56,138,221,0.06); }
+
+/* CTA */
+.cta-section {
+  background: var(--navy2);
+  text-align: center; padding: 80px 5%;
+  position: relative; overflow: hidden;
+}
+.cta-glow {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 500px; height: 300px;
+  background: radial-gradient(ellipse, rgba(24,95,165,0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+.cta-title { font-size: clamp(28px, 4vw, 48px); font-weight: 900; margin-bottom: 12px; }
+.cta-title span { color: var(--blue-light); }
+.cta-sub { font-size: 16px; color: var(--ice-pale); margin-bottom: 40px; line-height: 1.7; }
+.cta-cards { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
+.cta-contact {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(56,138,221,0.2);
+  border-radius: 14px; padding: 20px 28px; min-width: 200px;
+}
+.cta-contact-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+.cta-contact-num { font-family: 'Oswald', sans-serif; font-size: 26px; color: var(--gold); direction: ltr; }
+.cta-location {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(56,138,221,0.2);
+  border-radius: 14px; padding: 20px 28px; min-width: 240px;
+}
+.cta-location-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+.cta-location-val { font-size: 16px; color: var(--white); font-weight: 700; }
+.cta-location-en { font-size: 12px; color: var(--text-muted); direction: ltr; margin-top: 2px; }
+.cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+/* FOOTER */
+footer {
+  background: #040c1a;
+  padding: 28px 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid rgba(56,138,221,0.1);
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-brand { display: flex; align-items: center; gap: 8px; }
+.footer-brand-en { font-family: 'Oswald', sans-serif; font-size: 18px; letter-spacing: 2px; }
+.footer-brand-ar { font-size: 16px; color: var(--red); font-weight: 700; }
+.footer-inf { font-size: 18px; color: var(--blue-light); }
+.footer-text { font-size: 12px; color: var(--text-muted); direction: ltr; }
+.footer-loc { font-size: 13px; color: var(--ice-pale); }
+
+/* ANIMATIONS */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.hero-ac-visual img { animation: float 4s ease-in-out infinite; }
+
+/* SCROLL REVEAL */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .feat-grid, .prod-grid { grid-template-columns: 1fr; }
+  .why-inner { grid-template-columns: 1fr; }
+  .why-visual { display: none; }
+  .nav-links { display: none; }
+  .hero-stats { gap: 24px; }
+  .specs-table { font-size: 12px; }
+  .specs-table td, .specs-table th { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="nav-logo-en">KANJI</span>
+    <span class="nav-logo-ar">漢字</span>
+    <span class="nav-logo-inf">∞</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#features">المميزات</a></li>
+    <li><a href="#products">المنتجات</a></li>
+    <li><a href="#specs">المواصفات</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">اطلب الآن</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">FULL DC INVERTER TECHNOLOGY</div>
+    <h1 class="hero-title">
+      <span class="hero-title-en">KANJI <span style="color:var(--red)">漢字</span></span>
+      <span class="hero-title-ar">برودة <span>لا حدود لها</span></span>
+    </h1>
+    <p class="hero-sub">مكيفات سبليت إنفرتر DC كامل — توفير 60% كهرباء، ضمان 7 سنوات<br>التوصيل والتركيب مجاني في عمّان</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">اكتشف المنتجات</button>
+      <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">تواصل معنا</button>
+    </div>
+    <div class="hero-ac-visual" style="position:relative;margin-top:40px;">
+      <!-- Animated wind lines -->
+      <svg viewBox="0 0 800 60" style="width:100%;height:40px;opacity:0.2;position:absolute;top:50%;left:0;transform:translateY(-50%);pointer-events:none;">
+        <path d="M0 30 Q200 5 400 30 Q600 55 800 30" fill="none" stroke="#378ADD" stroke-width="2" stroke-dasharray="10 8"/>
+        <path d="M0 40 Q200 15 400 40 Q600 65 800 40" fill="none" stroke="#85B7EB" stroke-width="1.5" stroke-dasharray="6 10"/>
+      </svg>
+      <!-- Main: PNG cut-out floating -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:220px;text-align:center;">
+          <img src="kanji_logo.jpg" alt="شعار كانجي" style="width:100%;max-width:300px;border-radius:50%;filter:drop-shadow(0 20px 50px rgba(220,50,50,0.45));animation:float 4s ease-in-out infinite;"/>
+        </div>
+        <div style="flex:1;min-width:220px;text-align:center;">
+          <img src="kanji_installed.jpg" alt="كانجي Eco Smart 2025 مركّب" style="width:100%;max-width:360px;border-radius:16px;border:1px solid rgba(56,138,221,0.25);box-shadow:0 20px 50px rgba(0,0,0,0.4);"/>
+          <div style="margin-top:10px;font-size:13px;color:var(--ice-pale);">Eco Smart 2025 — 13,000 BTU</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">3<span>+</span></div><div class="stat-ar">أحجام متوفرة</div></div>
+      <div class="stat"><div class="stat-num">60<span>%</span></div><div class="stat-ar">توفير بالكهرباء</div></div>
+      <div class="stat"><div class="stat-num">7<span>Y</span></div><div class="stat-ar">ضمان كمبريسور</div></div>
+      <div class="stat"><div class="stat-num">R<span>32</span></div><div class="stat-ar">غاز صديق للبيئة</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="features-inner">
+    <div class="features-header reveal">
+      <div class="section-label">FEATURES</div>
+      <h2 class="section-title">ليش كانجي؟</h2>
+      <p class="section-sub">تقنية متقدمة بسعر منافس — مصممة لمناخ المنطقة وصيف عمّان الحار</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card reveal">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        </div>
+        <div class="feat-title">إنفرتر DC كامل</div>
+        <div class="feat-title-en">Full DC Inverter</div>
+        <div class="feat-desc">تقنية الإنفرتر الكاملة تضبط سرعة الكمبريسور تلقائياً — وصول للدرجة المطلوبة أسرع وتوفير حتى 60% من الكهرباء.</div>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+        </div>
+        <div class="feat-title">تحكم لاسلكي WiFi</div>
+        <div class="feat-title-en">Wireless Network Control</div>
+        <div class="feat-desc">تحكم بمكيفك من أي مكان عبر الهاتف — شغّل المكيف قبل ما توصل البيت.</div>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+        </div>
+        <div class="feat-title">تدفق هواء ثلاثي</div>
+        <div class="feat-title-en">3D Air Flow</div>
+        <div class="feat-desc">نظام توزيع الهواء ثلاثي الأبعاد يضمن وصول البرودة لكل ركن في الغرفة بشكل متساوٍ.</div>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="feat-title">فلتر مزدوج</div>
+        <div class="feat-title-en">Double Air Filter</div>
+        <div class="feat-desc">فلترة مزدوجة تنظف الهواء من الغبار والجراثيم — مثالي لجو عمّان المتغير.</div>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="feat-title">وضع الأحلام الهادئة</div>
+        <div class="feat-title-en">Sweet Dreams Mode</div>
+        <div class="feat-desc">يرفع درجة الحرارة تدريجياً أثناء النوم لتوفير الكهرباء مع ضمان راحتك طوال الليل.</div>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20zM12 6v6l4 2"/></svg>
+        </div>
+        <div class="feat-title">ضمان 7 سنوات</div>
+        <div class="feat-title-en">7 Years Warranty</div>
+        <div class="feat-desc">ضمان 7 سنوات على الكمبريسور — ثقة كانجي بجودة منتجها وراحة بالك لسنوات طويلة.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-inner">
+    <div class="products-header reveal">
+      <div class="section-label">MODELS</div>
+      <h2 class="section-title">اختار الحجم المناسب</h2>
+      <p class="section-sub">3 أحجام لكل الاحتياجات — من غرف النوم للصالونات الكبيرة</p>
+    </div>
+    <div class="prod-grid">
+
+      <div class="prod-card reveal">
+        <div class="prod-top">
+          <span class="prod-badge badge-red">الأكثر مبيعاً</span>
+          <div class="prod-btu">12,000</div>
+          <div class="prod-btu-unit">BTU/h</div>
+          <div class="prod-ton">1 طن تبريد</div>
+          <div class="prod-model">KNJ-FR12AF5S</div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-feat"><div class="prod-dot"></div><div><div class="prod-feat-ar">إنفرتر DC كامل</div><div class="prod-feat-en">Full DC Inverter</div></div></div>
+          <div class="prod-feat"><div class="prod-dot"></div><div><div class="prod-feat-ar">شبكة لاسلكية WiFi</div><div class="prod-feat-en">Wireless Network</div></div></div>
+          <div class="prod-feat"><div class="prod-dot red"></div><div><div class="prod-feat-ar">غاز R32 صديق للبيئة</div><div class="prod-feat-en">R32 Eco-friendly</div></div></div>
+          <div class="prod-feat"><div class="prod-dot gold"></div><div><div class="prod-feat-ar">مناسب لـ 25 م²</div><div class="prod-feat-en">Up to 25 m²</div></div></div>
+          <div class="prod-specs">
+            <div class="prod-spec"><div class="prod-spec-val">220-240V</div><div class="prod-spec-lbl">كهرباء</div></div>
+            <div class="prod-spec"><div class="prod-spec-val">21 kg</div><div class="prod-spec-lbl">وزن</div></div>
+            <div class="prod-spec"><div class="prod-spec-val">R32</div><div class="prod-spec-lbl">غاز</div></div>
+            <div class="prod-spec"><div class="prod-spec-val">50 Hz</div><div class="prod-spec-lbl">تردد</div></div>
+          </div>
+        </div>
+        <div class="prod-warranty">
+          <div class="prod-warranty-num">7</div>
+          <div class="prod-warranty-ar">سنوات ضمان كمبريسور</div>
+          <div class="prod-warranty-en">Years Compressor Warranty</div>
+        </div>
+      </div>
+
+      <div class="prod-card featured reveal">
+        <div class="prod-top">
+          <span class="prod-badge badge-blue">الأفضل قيمة</span>
+          <div class="prod-btu">18,000</div>
+          <div class="prod-btu-unit">BTU/h</div>
+          <div class="prod-ton">1.5 طن تبريد</div>
+          <div class="prod-model">KNJ-FR18AF5S</div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-feat"><div class="prod-dot"></div><div><div class="prod-feat-ar">إنفرتر DC كامل</div><div class="prod-feat-en">Full DC Inverter</div></div></div>
+          <div class="prod-feat"><div class="prod-dot"></div><div><div class="prod-feat-ar">تدفق هواء ثلاثي الأبعاد</div><div class="prod-feat-en">3D Air Flow</div></div></div>
+          <div class="prod-feat"><div class="prod-dot red"></div><div><div class="prod-feat-ar">وضع الأحلام الهادئة</div><div class="prod-feat-en">Sweet Dreams Mode</div></div></div>
+          <div class="prod-feat"><div class="prod-dot gold"></div><div><div class="prod-feat-ar">مناسب لـ 35 م²</div><div class="prod-feat-en">Up to 35 m²</div></div></div>
+          <div class="prod-specs">
+            <div class="prod-spec"><div class="prod-spec-val">220-240V</div><div class="prod-spec-lbl">كهرباء</div></div>
+            <div class="prod-spec"><div class="prod-spec-val">25 kg</div><div class="prod-spec-lbl">وزن</div></div>
+            <div class="prod-spec"><div class="prod-spec-val">R32</div><div class="prod-spec-lbl">غاز</div></div>
+            <div class="prod-spec"><div class="prod-spec-val">60%</div><div class="prod-spec-lbl">توفير طاقة</div></div>
+          </div>
+        </div>
+        <div class="prod-warranty">
+          <div class="prod-warranty-num">7</div>
+          <div class="prod-warranty-ar">سنوات ضمان كمبريسور</div>
+          <div class="prod-warranty-en">Years Compressor Warranty</div>
+        </div>
+      </div>
+
+      <div class="prod-card reveal">
+        <div class="prod-top">
+          <span class="prod-badge badge-teal">للمساحات الكبيرة</span>
+          <div class="prod-btu">24,000</div>
+          <div class="prod-btu-unit">BTU/h</div>
+          <div class="prod-ton">2 طن تبريد</div>
+          <div class="prod-model">KNJ-FR24AF5S</div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-feat"><div class="prod-dot"></div><div><div class="prod-feat-ar">إنفرتر DC كامل</div><div class="prod-feat-en">Full DC Inverter</div></div></div>
+          <div class="prod-feat"><div class="prod-dot"></div><div><div class="prod-feat-ar">تبريد أقصى قوة</div><div class="prod-feat-en">Maximum Cooling</div></div></div>
+          <div class="prod-feat"><div class="prod-dot red"></div><div><div class="prod-feat-ar">غاز R32 صديق للبيئة</div><div class="prod-feat-en">R32 Eco-friendly</div></div></div>
+          <div class="prod-feat"><div class="prod-dot gold"></div><div><div class="prod-feat-ar">مناسب لـ 50 م²</div><div class="prod-feat-en">Up to 50 m²</div></div></div>
+          <div class="prod-specs">
+            <div class="prod-spec"><div class="prod-spec-val">220-240V</div><div class="prod-spec-lbl">كهرباء</div></div>
+            <div class="prod-spec"><div class="prod-spec-val">32 kg</div><div class="prod-spec-lbl">وزن</div></div>
+            <div class="prod-spec"><div class="prod-spec-val">R32</div><div class="prod-spec-lbl">غاز</div></div>
+            <div class="prod-spec"><div class="prod-spec-val">50 m²</div><div class="prod-spec-lbl">مساحة</div></div>
+          </div>
+        </div>
+        <div class="prod-warranty">
+          <div class="prod-warranty-num">7</div>
+          <div class="prod-warranty-ar">سنوات ضمان كمبريسور</div>
+          <div class="prod-warranty-en">Years Compressor Warranty</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why">
+  <div class="why-inner">
+    <div class="why-visual reveal">
+      <img src="kanji_box.jpg" alt="علبة مكيف كانجي 12000 BTU" style="width:90%; border-radius:16px; border: 1px solid rgba(56,138,221,0.2);"/>
+    </div>
+    <div class="reveal">
+      <div class="section-label">WHY KANJI</div>
+      <h2 class="section-title">لماذا تختار كانجي؟</h2>
+      <p class="section-sub">مكيف صُمّم للصيف الأردني الحار مع تقنية عالمية بسعر منافس</p>
+      <div class="why-list">
+        <div class="why-item">
+          <div class="why-num">01</div>
+          <div><div class="why-item-ar">توفير حقيقي في الكهرباء</div><div class="why-item-desc">تقنية الإنفرتر الكاملة تقلل فاتورة الكهرباء حتى 60% مقارنة بالمكيفات العادية</div></div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02</div>
+          <div><div class="why-item-ar">ضمان طويل الأمد</div><div class="why-item-desc">7 سنوات ضمان على الكمبريسور — ثقة تامة بالجودة وراحة بالك</div></div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03</div>
+          <div><div class="why-item-ar">تركيب مجاني في عمّان</div><div class="why-item-desc">خدمة توصيل وتركيب احترافية مجانية داخل عمّان من فريق متخصص</div></div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">04</div>
+          <div><div class="why-item-ar">صديق للبيئة</div><div class="why-item-desc">غاز R32 الجديد أكثر كفاءة وأقل تأثيراً على طبقة الأوزون</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section style="background:var(--navy2); padding: 60px 5%;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="reveal" style="margin-bottom:36px;">
+      <div class="section-label">GALLERY</div>
+      <h2 class="section-title">المنتج من قرب</h2>
+    </div>
+    <div class="reveal" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px;">
+
+      <!-- شعار كانجي -->
+      <div style="border-radius:16px; overflow:hidden; border:1px solid rgba(56,138,221,0.2); background:#061530; display:flex; align-items:center; justify-content:center; padding:24px; position:relative; flex-direction:column;">
+        <img src="kanji_logo.jpg" alt="شعار كانجي Air Conditioning" style="width:100%; max-width:220px; border-radius:50%; filter:drop-shadow(0 10px 30px rgba(220,50,50,0.4));"/>
+        <div style="text-align:center; margin-top:16px;">
+          <div style="font-size:15px; font-weight:700; color:#fff;">KANJI 漢字</div>
+          <div style="font-size:12px; color:var(--ice-pale); direction:ltr;">Air Conditioning</div>
+        </div>
+      </div>
+
+      <!-- صورة المكيف مركّب -->
+      <div style="border-radius:16px; overflow:hidden; border:1px solid rgba(56,138,221,0.2); position:relative;">
+        <img src="kanji_installed.jpg" alt="مكيف كانجي Eco Smart 2025 مركّب" style="width:100%; height:100%; display:block; object-fit:cover; min-height:280px;"/>
+        <div style="position:absolute; bottom:0; left:0; right:0; background:linear-gradient(transparent, rgba(6,15,34,0.92)); padding:20px 16px;">
+          <div style="font-size:15px; font-weight:700; color:#fff;">Eco Smart 2025 — مركّب</div>
+          <div style="font-size:12px; color:var(--ice-pale); direction:ltr;">13,000 BTU — 2.5 Ampere</div>
+        </div>
+      </div>
+
+      <!-- صورة العلبة -->
+      <div style="border-radius:16px; overflow:hidden; border:1px solid rgba(56,138,221,0.2); position:relative;">
+        <img src="kanji_box.jpg" alt="علبة مكيف كانجي 12000 BTU" style="width:100%; height:100%; display:block; object-fit:cover; min-height:280px;"/>
+        <div style="position:absolute; bottom:0; left:0; right:0; background:linear-gradient(transparent, rgba(6,15,34,0.92)); padding:20px 16px;">
+          <div style="font-size:15px; font-weight:700; color:#fff;">12,000 BTU — Full DC Inverter</div>
+          <div style="font-size:12px; color:var(--ice-pale);">ضمان 7 سنوات · R32 · GMCC</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SPECS TABLE -->
+<section class="specs-section" id="specs">
+  <div class="specs-inner" style="max-width:1100px;">
+    <div class="reveal">
+      <div class="section-label">SPECIFICATIONS</div>
+      <h2 class="section-title">المواصفات التقنية الكاملة</h2>
+      <p class="section-sub" style="margin-bottom:28px;">بيانات مباشرة من Data Sheet الرسمي — موديل Forest & Aurora</p>
+    </div>
+
+    <!-- Model Tabs -->
+    <div class="reveal" style="display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap;">
+      <button onclick="switchModel('forest')" id="tab-forest" style="background:#185FA5;color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Cairo',sans-serif;">🌲 Forest OEM</button>
+      <button onclick="switchModel('aurora')" id="tab-aurora" style="background:#0d2a50;color:#85B7EB;border:1px solid #1e4a80;border-radius:8px;padding:10px 24px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Cairo',sans-serif;">🌌 Aurora OEM</button>
+    </div>
+
+    <!-- FOREST -->
+    <div id="specs-forest" class="reveal">
+      <table class="specs-table">
+        <thead><tr><th>المواصفة / Spec</th><th>الوحدة</th><th>1 طن</th><th>1.5 طن</th><th>2 طن</th></tr></thead>
+        <tbody>
+          <tr style="background:rgba(56,138,221,0.08)"><td colspan="5" style="color:var(--blue-light);font-weight:700;font-size:13px;letter-spacing:1px;">⚡ الكهرباء والطاقة</td></tr>
+          <tr><td>مصدر الطاقة / Power Supply</td><td>Ph-V-Hz</td><td>220-240V,1Ph,50Hz</td><td>220-240V,1Ph,50Hz</td><td>220-240V,1Ph,50Hz</td></tr>
+          <tr><td>طاقة التبريد / Cooling Capacity</td><td>BTU/h</td><td>12,000</td><td>18,000</td><td>24,000</td></tr>
+          <tr><td>استهلاك التبريد / Cooling Input</td><td>W</td><td>1,320</td><td>1,550</td><td>2,600</td></tr>
+          <tr><td>تيار التبريد / Cooling Current</td><td>A</td><td>5.8</td><td>6.7</td><td>11.5</td></tr>
+          <tr><td>طاقة التدفئة / Heating Capacity</td><td>BTU/h</td><td>13,000</td><td>19,000</td><td>25,000</td></tr>
+          <tr><td>استهلاك التدفئة / Heating Input</td><td>W</td><td>1,190</td><td>1,570</td><td>2,400</td></tr>
+          <tr><td>تيار التدفئة / Heating Current</td><td>A</td><td>5.3</td><td>6.8</td><td>11.0</td></tr>
+          <tr><td>أقصى استهلاك / Max. Input</td><td>W</td><td>2,150</td><td>2,500</td><td>3,500</td></tr>
+          <tr><td>أقصى تيار / Max. Current</td><td>A</td><td>10</td><td>13</td><td>15.5</td></tr>
+
+          <tr style="background:rgba(56,138,221,0.08)"><td colspan="5" style="color:var(--blue-light);font-weight:700;font-size:13px;letter-spacing:1px;">🌿 كفاءة الطاقة الموسمية</td></tr>
+          <tr><td>SEER — كفاءة التبريد</td><td>W/W</td><td>6.5</td><td>7.4</td><td>6.1</td></tr>
+          <tr><td>فئة كفاءة التبريد</td><td>—</td><td style="color:#FAC775;font-weight:700;">A++</td><td style="color:#FAC775;font-weight:700;">A++</td><td style="color:#FAC775;font-weight:700;">A++</td></tr>
+          <tr><td>SCOP — كفاءة التدفئة (متوسط)</td><td>W/W</td><td>4.1</td><td>4.0</td><td>4.0</td></tr>
+          <tr><td>فئة كفاءة التدفئة (متوسط)</td><td>—</td><td style="color:#85B7EB;font-weight:700;">A+</td><td style="color:#85B7EB;font-weight:700;">A+</td><td style="color:#85B7EB;font-weight:700;">A+</td></tr>
+          <tr><td>SCOP — كفاءة التدفئة (أدفأ)</td><td>W/W</td><td>5.2</td><td>5.1</td><td>5.1</td></tr>
+          <tr><td>فئة كفاءة التدفئة (أدفأ)</td><td>—</td><td style="color:#1D9E75;font-weight:700;">A+++</td><td style="color:#1D9E75;font-weight:700;">A+++</td><td style="color:#1D9E75;font-weight:700;">A+++</td></tr>
+
+          <tr style="background:rgba(56,138,221,0.08)"><td colspan="5" style="color:var(--blue-light);font-weight:700;font-size:13px;letter-spacing:1px;">🔊 مستوى الصوت والأبعاد</td></tr>
+          <tr><td>صوت الوحدة الداخلية Hi/Mi/Lo/Si</td><td>dB(A)</td><td>39.5/35.5/25/21.5</td><td>42.5/36/26/20</td><td>45/40.5/36/29.5</td></tr>
+          <tr><td>صوت الوحدة الخارجية</td><td>dB(A)</td><td>55</td><td>56</td><td>59</td></tr>
+          <tr><td>أبعاد الداخلية W×D×H</td><td>mm</td><td>805×194×285</td><td>957×213×302</td><td>1040×220×327</td></tr>
+          <tr><td>وزن الوحدة الداخلية صافي/إجمالي</td><td>Kg</td><td>7.3 / 9.5</td><td>10 / 13</td><td>12.3 / 15.8</td></tr>
+          <tr><td>أبعاد الخارجية W×D×H</td><td>mm</td><td>720×270×495</td><td>805×330×554</td><td>890×342×673</td></tr>
+          <tr><td>وزن الوحدة الخارجية صافي/إجمالي</td><td>Kg</td><td>21 / 22.8</td><td>32.7 / 35.4</td><td>42.9 / 45.9</td></tr>
+
+          <tr style="background:rgba(56,138,221,0.08)"><td colspan="5" style="color:var(--blue-light);font-weight:700;font-size:13px;letter-spacing:1px;">❄️ الغاز والتمديدات</td></tr>
+          <tr><td>نوع الغاز / Refrigerant</td><td>—</td><td>R32</td><td>R32</td><td>R32</td></tr>
+          <tr><td>كمية الشحن / Charge</td><td>Kg</td><td>0.52</td><td>1.08</td><td>1.42</td></tr>
+          <tr><td>GWP</td><td>—</td><td>675</td><td>675</td><td>675</td></tr>
+          <tr><td>أنابيب سائل/غاز</td><td>mm</td><td>6.35 / 9.52</td><td>6.35 / 12.7</td><td>9.52 / 15.9</td></tr>
+          <tr><td>أقصى طول أنابيب</td><td>m</td><td>25</td><td>30</td><td>50</td></tr>
+          <tr><td>أقصى فرق ارتفاع</td><td>m</td><td>10</td><td>20</td><td>25</td></tr>
+
+          <tr style="background:rgba(56,138,221,0.08)"><td colspan="5" style="color:var(--blue-light);font-weight:700;font-size:13px;letter-spacing:1px;">🏠 التشغيل والمساحة</td></tr>
+          <tr><td>درجة حرارة التشغيل داخلي تبريد/تدفئة</td><td>℃</td><td>17~32 / 0~30</td><td>17~32 / 0~30</td><td>17~32 / 0~30</td></tr>
+          <tr><td>درجة حرارة التشغيل خارجي تبريد/تدفئة</td><td>℃</td><td>-15~50 / -20~30</td><td>-15~50 / -20~30</td><td>-15~50 / -20~30</td></tr>
+          <tr><td>مساحة التطبيق / Application Area</td><td>m²</td><td style="color:#FAC775;font-weight:700;">16 ~ 23</td><td style="color:#FAC775;font-weight:700;">24 ~ 35</td><td style="color:#FAC775;font-weight:700;">32 ~ 47</td></tr>
+          <tr><td>ماركة الكمبريسور</td><td>—</td><td>GMCC</td><td>GMCC</td><td>GMCC</td></tr>
+          <tr><td>سرعة المروحة الداخلية Hi/Mi/Lo</td><td>r/min</td><td>1130/950/750</td><td>1130/900/800</td><td>1130/900/800</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- AURORA -->
+    <div id="specs-aurora" style="display:none;">
+      <table class="specs-table">
+        <thead><tr><th>المواصفة / Spec</th><th>الوحدة</th><th>1 طن</th><th>1.5 طن</th><th>2 طن</th></tr></thead>
+        <tbody>
+          <tr style="background:rgba(56,138,221,0.08)"><td colspan="5" style="color:var(--blue-light);font-weight:700;font-size:13px;letter-spacing:1px;">⚡ الكهرباء والطاقة</td></tr>
+          <tr><td>مصدر الطاقة / Power Supply</td><td>Ph-V-Hz</td><td>220-240V,1Ph,50Hz</td><td>220-240V,1Ph,50Hz</td><td>220-240V,1Ph,50Hz</td></tr>
+          <tr><td>طاقة التبريد / Cooling Capacity</td><td>BTU/h</td><td>12,000</td><td>18,000</td><td>24,000</td></tr>
+          <tr><td>استهلاك التبريد / Cooling Input</td><td>W</td><td>977</td><td>1,550</td><td>2,340</td></tr>
+          <tr><td>تيار التبريد / Cooling Current</td><td>A</td><td>4.24</td><td>6.7</td><td>10.0</td></tr>
+          <tr><td>طاقة التدفئة / Heating Capacity</td><td>BTU/h</td><td>13,000</td><td>19,000</td><td>25,000</td></tr>
+          <tr><td>استهلاك التدفئة / Heating Input</td><td>W</td><td>977</td><td>1,500</td><td>2,130</td></tr>
+          <tr><td>تيار التدفئة / Heating Current</td><td>A</td><td>4.24</td><td>6.5</td><td>9.3</td></tr>
+          <tr><td>أقصى استهلاك / Max. Input</td><td>W</td><td>2,200</td><td>2,500</td><td>3,700</td></tr>
+          <tr><td>أقصى تيار / Max. Current</td><td>A</td><td>10.5</td><td>13</td><td>19</td></tr>
+
+          <tr style="background:rgba(56,138,221,0.08)"><td colspan="5" style="color:var(--blue-light);font-weight:700;font-size:13px;letter-spacing:1px;">🌿 كفاءة الطاقة الموسمية</td></tr>
+          <tr><td>SEER — كفاءة التبريد</td><td>W/W</td><td>8.5</td><td>7.0</td><td>6.5</td></tr>
+          <tr><td>فئة كفاءة التبريد</td><td>—</td><td style="color:#1D9E75;font-weight:700;">A+++</td><td style="color:#FAC775;font-weight:700;">A++</td><td style="color:#FAC775;font-weight:700;">A++</td></tr>
+          <tr><td>SCOP — كفاءة التدفئة (متوسط)</td><td>W/W</td><td>4.6</td><td>4.0</td><td>4.0</td></tr>
+          <tr><td>فئة كفاءة التدفئة (متوسط)</td><td>—</td><td style="color:#FAC775;font-weight:700;">A++</td><td style="color:#85B7EB;font-weight:700;">A+</td><td style="color:#85B7EB;font-weight:700;">A+</td></tr>
+
+          <tr style="background:rgba(56,138,221,0.08)"><td colspan="5" style="color:var(--blue-light);font-weight:700;font-size:13px;letter-spacing:1px;">🔊 مستوى الصوت والأبعاد</td></tr>
+          <tr><td>صوت الوحدة الداخلية Hi/Mi/Lo/Si</td><td>dB(A)</td><td>39.5/33/25/21</td><td>43/33.5/28/—</td><td>47/41.5/30.5/25</td></tr>
+          <tr><td>صوت الوحدة الخارجية</td><td>dB(A)</td><td>54.5</td><td>55.5</td><td>60.5</td></tr>
+          <tr><td>أبعاد الداخلية W×D×H</td><td>mm</td><td>802×189×297</td><td>965×215×319</td><td>1080×226×335</td></tr>
+          <tr><td>وزن الوحدة الداخلية صافي/إجمالي</td><td>Kg</td><td>8.6 / 11.1</td><td>10.9 / 14.2</td><td>13.7 / 17.3</td></tr>
+          <tr><td>أبعاد الخارجية W×D×H</td><td>mm</td><td>765×303×555</td><td>805×330×554</td><td>890×342×673</td></tr>
+          <tr><td>وزن الوحدة الخارجية صافي/إجمالي</td><td>Kg</td><td>26.4 / 28.7</td><td>33.5 / 36.1</td><td>43.9 / 46.9</td></tr>
+
+          <tr style="background:rgba(56,138,221,0.08)"><td colspan="5" style="color:var(--blue-light);font-weight:700;font-size:13px;letter-spacing:1px;">❄️ الغاز والتمديدات</td></tr>
+          <tr><td>نوع الغاز / Refrigerant</td><td>—</td><td>R32</td><td>R32</td><td>R32</td></tr>
+          <tr><td>كمية الشحن / Charge</td><td>Kg</td><td>0.62</td><td>1.10</td><td>1.45</td></tr>
+          <tr><td>GWP</td><td>—</td><td>675</td><td>675</td><td>675</td></tr>
+          <tr><td>أنابيب سائل/غاز</td><td>mm</td><td>6.35 / 9.52</td><td>6.35 / 12.7</td><td>9.52 / 15.9</td></tr>
+          <tr><td>أقصى طول أنابيب</td><td>m</td><td>25</td><td>30</td><td>50</td></tr>
+          <tr><td>أقصى فرق ارتفاع</td><td>m</td><td>10</td><td>20</td><td>25</td></tr>
+
+          <tr style="background:rgba(56,138,221,0.08)"><td colspan="5" style="color:var(--blue-light);font-weight:700;font-size:13px;letter-spacing:1px;">🏠 التشغيل والمساحة</td></tr>
+          <tr><td>درجة حرارة التشغيل داخلي تبريد/تدفئة</td><td>℃</td><td>17~32 / 0~30</td><td>17~32 / 0~30</td><td>17~32 / 0~30</td></tr>
+          <tr><td>درجة حرارة التشغيل خارجي تبريد/تدفئة</td><td>℃</td><td>-15~50 / -20~24</td><td>-15~50 / -15~24</td><td>-15~50 / -15~24</td></tr>
+          <tr><td>مساحة التطبيق / Application Area</td><td>m²</td><td style="color:#FAC775;font-weight:700;">16 ~ 23</td><td style="color:#FAC775;font-weight:700;">24 ~ 35</td><td style="color:#FAC775;font-weight:700;">32 ~ 47</td></tr>
+          <tr><td>ماركة الكمبريسور</td><td>—</td><td>GMCC</td><td>GMCC</td><td>GMCC</td></tr>
+          <tr><td>سرعة المروحة الداخلية Hi/Mi/Lo</td><td>r/min</td><td>1100/900/750</td><td>1150/800/700</td><td>1150/900/700</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<script>
+function switchModel(model) {
+  document.getElementById('specs-forest').style.display = model === 'forest' ? 'block' : 'none';
+  document.getElementById('specs-aurora').style.display = model === 'aurora' ? 'block' : 'none';
+  document.getElementById('tab-forest').style.background = model === 'forest' ? '#185FA5' : '#0d2a50';
+  document.getElementById('tab-forest').style.color = model === 'forest' ? '#fff' : '#85B7EB';
+  document.getElementById('tab-aurora').style.background = model === 'aurora' ? '#185FA5' : '#0d2a50';
+  document.getElementById('tab-aurora').style.color = model === 'aurora' ? '#fff' : '#85B7EB';
+}
+</script>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-glow"></div>
+  <div class="cta-inner">
+    <div class="reveal">
+      <div class="section-label" style="text-align:center;">CONTACT US</div>
+      <h2 class="cta-title">جاهز تبرّد بيتك؟ <span>اتصل هلق!</span></h2>
+      <p class="cta-sub">توصيل وتركيب مجاني داخل عمّان — فريق متخصص جاهز لخدمتك</p>
+    </div>
+    <div class="cta-cards reveal">
+      <div class="cta-contact">
+        <div class="cta-contact-label">📞 للطلب والاستفسار</div>
+        <div class="cta-contact-num">079 014 6341</div>
+      </div>
+      <div class="cta-location">
+        <div class="cta-location-label">📍 الموقع</div>
+        <div class="cta-location-val">عمّان — المقابلين</div>
+        <div class="cta-location-val">مجمع مؤتة</div>
+        <div class="cta-location-en">Amman, Al-Muqabaleen, Mutah Complex</div>
+      </div>
+    </div>
+    <div class="cta-btns reveal">
+      <a href="tel:0790146341" style="text-decoration:none;">
+        <button class="btn-primary">📞 اتصل الآن — 079 014 6341</button>
+      </a>
+      <a href="https://wa.me/962790146341" style="text-decoration:none;" target="_blank">
+        <button class="btn-outline">💬 واتساب</button>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <span class="footer-brand-en">KANJI</span>
+    <span class="footer-brand-ar">漢字</span>
+    <span class="footer-inf">∞</span>
+  </div>
+  <div class="footer-loc">📍 عمّان — المقابلين، مجمع مؤتة</div>
+  <div class="footer-text">KANJI 漢字 © 2025 — Cooling the Future</div>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
